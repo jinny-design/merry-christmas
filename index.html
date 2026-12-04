@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Merry Christmas 연하장</title>
+<meta name="description" content="올 한 해 함께해 주셔서 감사합니다. 따뜻하고 포근한 연말 보내세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinny-design.github.io/merry-christmas/">
+<meta property="og:title" content="Merry Christmas">
+<meta property="og:description" content="올 한 해 함께해 주셔서 감사합니다. 따뜻하고 포근한 연말 보내세요.">
+<meta property="og:image" content="https://jinny-design.github.io/merry-christmas/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merry Christmas">
+<meta name="twitter:description" content="올 한 해 함께해 주셔서 감사합니다. 따뜻하고 포근한 연말 보내세요.">
+<meta name="twitter:image" content="https://jinny-design.github.io/merry-christmas/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Jost:wght@400;500;600&family=Pinyon+Script&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, quiet, festive — a card you open, not a page you read
+   IDEA: a printed red holiday card whose white stipple is made of ASCII glyphs
+   PICTURE: glyphs gather into a tree, then re-form as MERRY Christmas; an envelope opens to a letter
+   COLOUR and TYPE: Christmas red field, white glyphs, gold sparkles; Montserrat + Playfair italic + Gowun Batang
+   LAYOUT: one centered phone-poster composition; button low; envelope and card center stage */
+:root{color-scheme:light;--red:#c41f2a;--gold:#f2c66d;--paper:#fbf7f0;--ink:#3e2620}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.55 Montserrat,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stage{touch-action:none;cursor:grab;position:fixed;top:0;bottom:0;left:50%;width:min(100%,440px);transform:translateX(-50%);overflow:hidden;
+  background:radial-gradient(90% 60% at 50% 34%,#0f0f10 0%,#050505 60%,#000 100%)}
+@media (min-width:520px){.stage{box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 120px rgba(255,255,255,.04)}}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* button + subtitle */
+.ui{position:absolute;left:0;right:0;top:62%;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:24px;z-index:5;
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.ui.on{opacity:1;transform:none;pointer-events:auto}
+.ttl{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;font-weight:200}
+.ttl .m{font:500 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:.62em;margin-right:-.62em}
+.ttl .c{font:400 clamp(40px,12.5vw,54px)/1.05 Montserrat,system-ui,sans-serif;letter-spacing:-.01em}
+.sub{font-size:12px;font-weight:400;letter-spacing:.16em;text-align:center;line-height:1.5;color:rgba(255,255,255,.72);margin-top:-12px}
+.glass{border:1px solid rgba(255,255,255,.22);color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.45);
+  transition:background .25s,border-color .25s,transform .15s ease}
+.glass:hover{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.09));border-color:rgba(255,255,255,.36)}
+.glass:active{transform:scale(.97)}
+.more{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:40px;min-width:132px;padding:0 18px 0 22px;border-radius:999px;
+  font:500 14px/1 Montserrat,system-ui,sans-serif;letter-spacing:.08em}
+.more svg{width:18px;height:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.more:hover svg,.more:focus-visible svg{transform:translateX(4px)}
+.more:focus-visible,.again:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* envelope: frosted glass panels over the snow */
+.env{position:absolute;left:50%;top:54%;width:min(320px,80%);aspect-ratio:1/.66;z-index:6;
+  transform:translate(-50%,-50%) translateY(60px) scale(.92);opacity:0;pointer-events:none;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.env.show{transform:translate(-50%,-50%);opacity:1}
+.env.away{transform:translate(-50%,-50%) translateY(55%);opacity:0;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .8s ease .15s}
+.gl{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.back{position:absolute;inset:0;border-radius:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.4),0 30px 70px -12px rgba(0,0,0,.85)}
+.front{position:absolute;inset:0;z-index:3;border-radius:0;
+  background:linear-gradient(175deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.1) 55%,rgba(255,255,255,.16) 100%);
+  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.lines path,.flap svg path{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lines .soft{stroke:rgba(255,255,255,.18)}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:50% 0;
+  transition:transform .85s cubic-bezier(.65,0,.3,1),z-index 0s linear .42s}
+.flap .face{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));transition:background .85s}
+.flap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.seal{position:absolute;left:50%;top:84%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-8deg);z-index:1;
+  filter:drop-shadow(0 4px 5px rgba(0,0,0,.55)) drop-shadow(0 1px 1px rgba(0,0,0,.4));transition:opacity .2s ease .2s}
+.seal svg{display:block;width:100%;height:100%;overflow:visible}
+/* opening: the flap folds up over the top edge (the mouth), then tucks behind the letter */
+.env.open .flap{transform:scaleY(-1);z-index:1}
+.env.open .flap .face{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05))}
+.env.open .seal{opacity:0;transition-delay:0s}
+
+/* letter */
+.letter{position:absolute;left:7%;right:7%;top:7%;height:86%;z-index:2;border-radius:2px;
+  color:#111;perspective:1600px;
+  container-type:inline-size;transition:transform 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.env.out .letter{transform:translateY(-62%)}
+.letter.final{position:absolute;z-index:8;right:auto;transition:none;border-radius:2px;
+  box-shadow:0 40px 90px -20px rgba(0,0,0,.85),0 0 80px rgba(255,255,255,.06)}
+.card3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.15,1)}
+.letter.flipped .card3d{transform:rotateY(180deg)}
+.letter.final{cursor:pointer}
+.face{position:absolute;inset:0;overflow:hidden;background:#efede8;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.bk{transform:rotateY(180deg)}
+.face::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .49 0 0 0 0 .46 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* letter: black ink on warm paper; tracked sans labels, one script line, one large sans line */
+.li{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10cqw 9cqw 11cqw;color:#111}
+.li .lab{font:500 2.7cqw/1 Jost,"Noto Sans KR",sans-serif;letter-spacing:.32em;margin-right:-.32em;text-transform:uppercase}
+.li .scr{position:relative;width:112%;margin:6cqw 0 1cqw;display:grid;place-items:center}
+.li .scr h2{position:relative;margin:0;padding:0 2cqw;font:400 12cqw/1.15 "Pinyon Script","Snell Roundhand","Apple Chancery",cursive;letter-spacing:-.01em;white-space:nowrap}
+.li .cap{font:400 2.9cqw/1.7 Jost,sans-serif;letter-spacing:.26em;margin:3cqw -.26em 0 0;text-transform:uppercase}
+.li p{margin:8cqw 0 0;font:300 3.5cqw/1.95 "Noto Sans KR",sans-serif;letter-spacing:.02em;word-break:keep-all;text-wrap:balance;color:#222}
+.li .hd{margin-top:8cqw;font:600 2.7cqw/1 Jost,sans-serif;letter-spacing:.3em;margin-right:-.3em}
+.li .val{margin-top:2.6cqw;font:400 3.1cqw/1.6 Jost,sans-serif;letter-spacing:.24em;margin-right:-.24em}
+.li .stars{margin-top:auto;display:flex;gap:2.4cqw;align-items:center}
+.li .stars svg{width:1.6cqw;fill:#111}
+.li .stars svg:nth-child(2){width:2.1cqw}
+.li .big{margin-top:5cqw;font:400 6.4cqw/1.12 Jost,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.li .mark{margin-bottom:6cqw;width:7cqw;aspect-ratio:1;display:grid;place-items:center}
+.li .mark svg{width:100%;fill:#111}
+.bki{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10cqw 9cqw;color:#111}
+.bki .dtree{width:46cqw;height:auto;overflow:visible}
+.bki h3{margin:6cqw 0 0;white-space:nowrap;font:400 10.5cqw/1.1 "Pinyon Script","Snell Roundhand","Apple Chancery",cursive}
+.bki .cap2{margin-top:3cqw;font:400 2.7cqw/1 Jost,sans-serif;letter-spacing:.32em;margin-right:-.32em}
+.bki .yr{position:absolute;bottom:9cqw;left:0;right:0;font:500 2.5cqw/1 Jost,sans-serif;letter-spacing:.32em;color:rgba(0,0,0,.5)}
+.fhint{position:absolute;left:0;right:0;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 62px);z-index:9;text-align:center;
+  font:400 12px/1 Montserrat,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.55);opacity:0;transition:opacity .6s .3s;pointer-events:none}
+.stage.done .fhint{opacity:1}
+.hint{position:absolute;left:0;right:0;top:calc(max(16px,env(safe-area-inset-top)) + 6px);z-index:5;text-align:center;pointer-events:none;
+  font:400 11px/1 Montserrat,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.42);opacity:0;transition:opacity .8s}
+.hint.on{opacity:1}
+.stage.grabbing{cursor:grabbing}
+.stage button,.stage .letter{cursor:pointer}
+
+.again{position:absolute;left:50%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 8px);translate:-50% 10px;z-index:9;opacity:0;pointer-events:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:40px;min-width:132px;padding:0 22px 0 18px;border-radius:999px;white-space:nowrap;
+  font:500 14px/1 Montserrat,system-ui,sans-serif;letter-spacing:.08em;transition:opacity .6s,translate .6s,background .25s,transform .15s}
+.again svg{width:16px;height:16px;flex:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.again:hover svg{transform:rotate(-200deg)}
+.stage.done .again{opacity:1;pointer-events:auto;translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.ui,.env,.flap,.letter,.again{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <h1 class="sr">Merry Christmas — 2026 크리스마스 연하장</h1>
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <div class="ui on" id="ui">
+    <h2 class="ttl"><span class="m">MERRY</span><span class="c">Christmas</span></h2>
+    <div class="sub">2026 · HAPPY NEW YEAR · 2027</div>
+    <button class="more glass" id="more" type="button" aria-label="연하장 열기">
+      more
+      <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h19M15 1l5 5-5 5"/></svg>
+    </button>
+  </div>
+
+  <div class="env" id="env" aria-hidden="true">
+    <div class="back gl"></div>
+    <article class="letter" id="letter">
+      <div class="card3d">
+      <div class="face li">
+        <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.4 6 13.4 8.6 15.2 8.8L19 5 15.6 9.4C17 10.6 19.4 11.6 24 12 19.4 12.4 17 13.4 15.6 14.6L19 19 15.2 15.2C13.4 15.4 12.4 18 12 24 11.6 18 10.6 15.4 8.8 15.2L5 19 8.4 14.6C7 13.4 4.6 12.4 0 12 4.6 11.6 7 10.6 8.4 9.4L5 5 8.8 8.8C10.6 8.6 11.6 6 12 0Z"/></svg></div>
+        <div class="lab">Season&rsquo;s Greetings</div>
+        <div class="scr"><h2>Merry Christmas</h2></div>
+        <div class="cap">Warm wishes for a joyful<br>holiday season</div>
+        <p>올 한 해 함께해 주셔서 진심으로 감사합니다.<br>따뜻하고 포근한 연말 보내시고,<br>다가오는 새해에도 좋은 일만 가득하길 바랍니다.</p>
+        <div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg><svg viewBox="0 0 24 24"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></div>
+        <div class="big">Happy New Year<br>2027</div>
+      </div>
+      <div class="face bk"><div class="bki">
+        <svg class="dtree" id="dtree" viewBox="0 0 100 120" aria-hidden="true"></svg>
+        <h3>With gratitude</h3>
+        <div class="cap2">SEE YOU IN 2027</div>
+      </div></div>
+      </div>
+    </article>
+    <div class="front gl"></div>
+    <svg class="lines" viewBox="0 0 100 66" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L50 35.6 L100 0"/><path class="soft" d="M0 66 L42 30.5 M100 66 L58 30.5"/>
+    </svg>
+    <div class="flap"><div class="face gl"></div>
+      <svg viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 38 L100 0"/></svg>
+      <span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="wxg" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#a8203a"/><stop offset=".5" stop-color="#860f22"/><stop offset="1" stop-color="#5e0614"/></radialGradient>
+          <linearGradient id="wxi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a1022"/><stop offset="1" stop-color="#9c1628"/></linearGradient>
+          <filter id="wxf" x="-25%" y="-25%" width="150%" height="150%">
+            <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="1" seed="4" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="3.2" result="b"/>
+            <feSpecularLighting in="b" surfaceScale="6" specularConstant=".55" specularExponent="16" lighting-color="#ffc9cf" result="sp"><fePointLight x="18" y="8" z="80"/></feSpecularLighting>
+            <feComposite in="sp" in2="d" operator="in" result="spi"/>
+            <feComposite in="d" in2="spi" operator="arithmetic" k2="1" k3=".32"/>
+          </filter>
+          <filter id="wxr" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".6"/></filter>
+        </defs>
+        <g filter="url(#wxf)" fill="url(#wxg)">
+          <circle cx="49" cy="51" r="40"/><ellipse cx="76" cy="36" rx="16" ry="12" transform="rotate(-25 76 36)"/><ellipse cx="60" cy="72" rx="22" ry="17"/>
+        </g>
+        <!-- pressed field and raised ring -->
+        <circle cx="49" cy="51" r="27" fill="url(#wxi)"/>
+        <circle cx="49" cy="51" r="27.5" fill="none" stroke="rgba(60,0,10,.55)" stroke-width="2.2" filter="url(#wxr)" transform="translate(1 1)"/>
+        <circle cx="49" cy="51" r="27.5" fill="none" stroke="rgba(255,190,195,.42)" stroke-width="1.6" filter="url(#wxr)" transform="translate(-.8 -.8)"/>
+        <circle cx="49" cy="51" r="27.5" fill="none" stroke="#9e1729" stroke-width="1.6"/>
+        <circle cx="49" cy="51" r="25.6" fill="none" stroke="rgba(50,0,8,.35)" stroke-width="1" filter="url(#wxr)"/>
+        <symbol id="deer" viewBox="0 0 40 40" overflow="visible">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 13.5C13 10 11 7.5 8.5 4.5M11.6 9.2L6.5 8.6M9.8 6.6L10.6 2.8"/>
+            <path d="M25 13.5C27 10 29 7.5 31.5 4.5M28.4 9.2L33.5 8.6M30.2 6.6L29.4 2.8"/>
+          </g>
+          <g fill="currentColor">
+            <ellipse cx="11" cy="17.5" rx="4.2" ry="2" transform="rotate(-28 11 17.5)"/>
+            <ellipse cx="29" cy="17.5" rx="4.2" ry="2" transform="rotate(28 29 17.5)"/>
+            <path d="M20 12.5C25.6 12.5 27.6 16.8 27 21.6 26.4 26.4 24.2 31.4 20 32.4 15.8 31.4 13.6 26.4 13 21.6 12.4 16.8 14.4 12.5 20 12.5Z"/>
+            <circle cx="20" cy="30.2" r="3.6"/>
+          </g>
+        </symbol>
+        <g transform="translate(30.5 32) scale(.93)">
+          <use href="#deer" width="40" height="40" color="rgba(40,0,3,.6)" transform="translate(.9 .9)"/>
+          <use href="#deer" width="40" height="40" color="rgba(255,205,195,.5)" transform="translate(-.7 -.7)"/>
+          <use href="#deer" width="40" height="40" color="#a3192c"/>
+          <circle cx="17" cy="21" r="1.1" fill="rgba(55,0,5,.7)"/><circle cx="23" cy="21" r="1.1" fill="rgba(55,0,5,.7)"/>
+          <circle cx="20" cy="30.2" r="3.6" fill="#b8253a"/><circle cx="18.9" cy="29.1" r="1.1" fill="rgba(255,215,205,.6)"/>
+        </g>
+      </svg></span></div>
+  </div>
+
+  <div class="fhint">Tap the card to flip</div>
+  <div class="hint" id="hint">Drag to spin · Tap to sparkle</div>
+  <button class="again glass" id="again" type="button"><!-- Lucide: rotate-ccw (ISC) --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>다시 보기</button>
+</main>
+
+<script>
+{
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const ui=document.getElementById('ui'),btn=document.getElementById('more'),env=document.getElementById('env');
+const letter=document.getElementById('letter'),front=env.querySelector('.front'),again=document.getElementById('again');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SP=reduce?0.15:1;
+let W=0,H=0,dpr=1,T=0,last=performance.now(),phase='idle',run=0;
+let parts=[],snow=[];
+
+/* one soft round dot sprite, reused for every particle */
+function sprite(rgb,core){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);
+  g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(core,`rgba(${rgb},.9)`);g.addColorStop(core+.22,`rgba(${rgb},.22)`);g.addColorStop(1,`rgba(${rgb},0)`);
+  x.fillStyle=g;x.fillRect(0,0,32,32);return c}
+const SPR=[sprite('255,255,255',.22),sprite('240,243,248',.28),sprite('214,219,228',.3)];
+const DOT=SPR[0],GLINT=sprite('255,255,255',.1);
+const STAR={x:0,y:0,R:8,a:0};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*SP));
+
+function resize(){
+  const r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.min(110,Math.round(W*H/9000));snow=Array.from({length:n},()=>flake(true));
+}
+function flake(any){const z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.6+z*1.8,a:.18+z*.55,
+  vy:8+z*24,ph:Math.random()*6.3,f:.4+Math.random()*.8,sw:6+z*14}}
+
+/* draw a soft brightness map, blur it, then scatter dots with probability = brightness */
+function stipple(draw,{density,gamma=1.3,blur=6,sharp=.5,max=7000}){
+  const w=Math.ceil(W),h=Math.ceil(H);
+  const A=document.createElement('canvas');A.width=w;A.height=h;draw(A.getContext('2d'));
+  const sw=Math.max(1,Math.round(w/blur)),sh=Math.max(1,Math.round(h/blur));
+  const B=document.createElement('canvas');B.width=sw;B.height=sh;const b=B.getContext('2d');b.imageSmoothingQuality='high';b.drawImage(A,0,0,sw,sh);
+  const C=document.createElement('canvas');C.width=w;C.height=h;const c=C.getContext('2d');c.imageSmoothingQuality='high';
+  c.drawImage(B,0,0,w,h);c.globalAlpha=sharp;c.drawImage(A,0,0);
+  const d=c.getImageData(0,0,w,h).data,pts=[],n=w*h*density;
+  for(let i=0;i<n;i++){const x=Math.random()*w,y=Math.random()*h,l=d[((y|0)*w+(x|0))*4+3]/255;
+    if(l>.01&&Math.random()<Math.pow(l,gamma))pts.push({x,y,l})}
+  shuffle(pts);return pts.length>max?pts.slice(0,max):pts;
+}
+function starPath(o,cx,cy,R,r){o.beginPath();for(let i=0;i<10;i++){const k=i%2?r:R,an=-Math.PI/2+i*Math.PI/5;o.lineTo(cx+Math.cos(an)*k,cy+Math.sin(an)*k)}o.closePath()}
+
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+/* 3D glitter tree: points live in tree space (X,Z around the trunk, Y down from the star)
+   and are projected every frame, so the tree turns slowly with real depth */
+const P3={cs:1,sn:0,ct:1,st:0};
+function treePts(){
+  const s=LAY.s,hT=s*.95,pts=[];STAR.R=Math.max(14,s*.07);
+  const add=(X,Y,Z,a,big)=>{const g=big||Math.random()<.035;
+    pts.push({X,Y,Z,a:Math.min(1,a*1.2),r:g?1.1+Math.random()*1.2:.5+Math.random()*.65,c:g?0:(Math.random()<.55?1:Math.random()<.6?2:0),g,d:Math.max(0,1-Y/s)*1.0})};
+  const ring=(rad,fn)=>{const ph=Math.random()*6.2832;return[Math.cos(ph)*rad,Math.sin(ph)*rad]};
+  /* trunk plume, widening downward */
+  for(let i=0;i<1300;i++){const u=Math.pow(Math.random(),.85),Y=s*.05+u*hT,w=(.025+.16*u)*s;
+    let a=(.55+.45*Math.random());if(u>.88)a*=1-(u-.88)/.18;add(gauss()*w*.4,Y,gauss()*w*.4,a)}
+  /* glitter filling the cone volume */
+  for(let i=0;i<800;i++){const u=Math.pow(Math.random(),.7),Y=s*.05+u*hT,[X,Z]=ring((.04+.3*u)*s*Math.sqrt(Math.random()));
+    add(X,Y,Z,(.15+.35*Math.random())*(u>.85?1-(u-.85)/.2:1))}
+  /* boughs radiating all around the trunk, drooping then flicking up at the tips */
+  const N=14;
+  for(let i=0;i<N;i++){const f=(i+.7)/N,k=5+Math.round(f*4),ph0=Math.random()*6.2832;
+    for(let j=0;j<k;j++){const ph=ph0+j*6.2832/k+gauss()*.15,Yb=s*.05+f*hT*.9+gauss()*hT*.01,
+      L=(.07+.4*Math.pow(f,.9))*s*(.85+Math.random()*.3),dr=.42+.14*Math.random(),n=Math.round(18+58*f),c=Math.cos(ph),sn=Math.sin(ph);
+      for(let q=0;q<n;q++){const t=Math.pow(Math.random(),.7)*1.12,rad=L*t,Y=Yb+L*(dr*t-(dr+.06)*.62*t*t);
+        const th=(1-Math.min(1,t)*.7)*L*.06+1.2;let a=(1-Math.min(1,t)*.5)*(.55+.45*Math.random());if(t>1)a*=.5;
+        add(c*rad+gauss()*th*.5,Y+gauss()*th,sn*rad+gauss()*th*.5,a)}}}
+  /* loose sparkle around, and a drift near the star */
+  for(let i=0;i<360;i++){const Y=-s*.08+Math.random()*s*1.08,u=Math.max(0,Y/s),[X,Z]=ring((.1+.45*u)*s*Math.abs(gauss())*.7);
+    add(X,Y,Z,.25+.6*Math.random(),Math.random()<.18)}
+  for(let i=0;i<140;i++)add(gauss()*s*.06,gauss()*s*.06,gauss()*s*.06,.3+.6*Math.random(),Math.random()<.15);
+  return pts;
+}
+function proj(p){
+  const s=LAY.s,D=s*2.6,x1=p.X*P3.cs+p.Z*P3.sn,z1=-p.X*P3.sn+p.Z*P3.cs,yc=p.Y-s*.5,
+    y2=yc*P3.ct-z1*P3.st,z2=yc*P3.st+z1*P3.ct,f=D/(D+z2);
+  p.tx=W/2+x1*f;p.ty=LAY.top+s*.5+y2*f;p.ds=f;p.sh=Math.max(.28,Math.min(1.1,.62-z2/(s*.5)));
+}
+const LAY={};
+function layout(){
+  /* tree + words as one centered block, button right under the words */
+  const uh=ui.offsetHeight||230,s=Math.min(W*1.0,H*.5,(H-uh-60)/1.2),tH=s*1.12,gap=Math.max(18,H*.025);
+  const top=Math.max(H*.04,(H-(tH+gap+uh))/2);
+  Object.assign(LAY,{s,top});
+  ui.style.top=(top+tH+gap)+'px';
+  return treePts();
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=(Math.random()*i)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function newDot(a){return{x:Math.random()*W,y:-H*.1+Math.random()*H*1.2,r:.5+Math.random()*.5,a,ph:Math.random()*6.3,mode:'rest',tx:0,ty:0,ox:0,oy:0,vx2:0,vy2:0}}
+/* drag to spin, tap to scatter */
+const DRG={on:false,rot:0,v:0,tilt:.17,lx:0,ly:0,lt:0,moved:0};
+const hint=document.getElementById('hint');
+function sparkle(x,y){const Rr=Math.min(W,H)*.2;
+  for(const p of parts){if(p.mode!=='rest'||p.X===undefined)continue;const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);
+    if(d<Rr){const f=1-d/Rr,k=(260+Math.random()*260)*f/(d||1);p.vx2+=dx*k+gauss()*30*f;p.vy2+=dy*k+gauss()*30*f}}}
+stage.addEventListener('pointerdown',e=>{
+  if(phase!=='text'||e.target.closest('button,.env,.letter'))return;
+  DRG.on=true;DRG.lx=e.clientX;DRG.ly=e.clientY;DRG.lt=performance.now();DRG.moved=0;DRG.v=0;
+  stage.classList.add('grabbing');hint.classList.remove('on');try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+stage.addEventListener('pointermove',e=>{if(!DRG.on)return;
+  const dx=e.clientX-DRG.lx,dy=e.clientY-DRG.ly,now=performance.now(),dts=Math.max(.012,(now-DRG.lt)/1000);
+  DRG.rot+=dx*.012;DRG.tilt=Math.max(-.05,Math.min(.5,DRG.tilt+dy*.004));
+  DRG.v=Math.max(-7,Math.min(7,dx*.012/dts-.32));DRG.moved+=Math.abs(dx)+Math.abs(dy);DRG.lx=e.clientX;DRG.ly=e.clientY;DRG.lt=now});
+const endDrag=e=>{if(!DRG.on)return;DRG.on=false;stage.classList.remove('grabbing');
+  if(performance.now()-DRG.lt>120)DRG.v*=.2;
+  if(DRG.moved<8){const r=stage.getBoundingClientRect();sparkle(e.clientX-r.left,e.clientY-r.top);DRG.v=0}};
+stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+function assign(pts,{delay=0,spread=.6,dur=1.3,fromBottom=false,quick=false}={}){
+  shuffle(pts);
+  for(let i=0;i<Math.max(pts.length,parts.length);i++){
+    let p=parts[i];const t=pts[i];
+    if(!p){p=newDot(0);p.tx=p.x;p.ty=p.y;parts[i]=p}
+    if(!t){p.mode='free';p.vx=(Math.random()-.5)*24;p.vy=4+Math.random()*16;p.fade=.3+Math.random()*.4;continue}
+    Object.assign(p,{mode:'move',sx:p.x,sy:p.y,tx:t.x,ty:t.y,X:t.X,Y:t.Y,Z:t.Z,ds:1,sh:1,r0:p.r,r1:t.r,a0:p.a,a1:t.a,c:t.c||0,g:!!t.g,sq:t.sq||0,col:t.col,
+      t0:T+(quick?0:delay+(t.d||0)+Math.random()*spread)*SP,
+      dur:(quick?.35:dur)*SP,sw:(Math.random()-.5)*90});
+  }
+}
+function scatter(){for(const p of parts){p.mode='free';p.vx=(p.x-W/2)*(.3+Math.random()*.7)+(Math.random()-.5)*40;
+  p.vy=(p.y-H*.45)*.6-20-Math.random()*40;p.fade=.6+Math.random()*.5}}
+
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+  ctx.clearRect(0,0,W,H);
+  for(const f of snow){f.y+=f.vy*dt;const x=f.x+Math.sin(T*f.f+f.ph)*f.sw;if(f.y>H+6)Object.assign(f,flake(false));
+    const r=f.r*2.4;ctx.globalAlpha=f.a;ctx.drawImage(DOT,x-r,f.y-r,r*2,r*2)}
+  /* slow turn around the trunk, camera tilted slightly down */
+  if(!DRG.on){DRG.v*=Math.pow(.08,dt);DRG.rot+=(.32+DRG.v)*dt;DRG.tilt+=(.17-DRG.tilt)*Math.min(1,dt*1.5)}
+  const ang=DRG.rot,tl=DRG.tilt;P3.cs=Math.cos(ang);P3.sn=Math.sin(ang);P3.ct=Math.cos(tl);P3.st=Math.sin(tl);
+  let alive=0;ctx.globalCompositeOperation='lighter';
+  for(const p of parts){
+    let tw=1;
+    if(p.X!==undefined&&p.mode!=='free')proj(p);else{p.ds=1;p.sh=1}
+    if(p.mode==='move'){const k=Math.max(0,Math.min(1,(T-p.t0)/p.dur)),e=ease(k),arc=Math.sin(k*Math.PI);
+      const dx=p.tx-p.sx,dy=p.ty-p.sy,L=Math.hypot(dx,dy)||1;
+      p.x=p.sx+dx*e+(-dy/L)*p.sw*arc;p.y=p.sy+dy*e+(dx/L)*p.sw*arc;
+      p.r=p.r0+(p.r1-p.r0)*e;p.a=p.a0+(p.a1-p.a0)*Math.min(1,k*1.5);
+      if(k>=1)p.mode='rest'}
+    else if(p.mode==='rest'){const j=p.sq?0:.5;tw=.75+.25*Math.sin(T*2.1+p.ph*4);
+      if(p.vx2||p.ox){p.vx2+=(-p.ox*26-p.vx2*4.2)*dt;p.vy2+=(-p.oy*26-p.vy2*4.2)*dt;p.ox+=p.vx2*dt;p.oy+=p.vy2*dt;
+        tw*=1+Math.min(1.2,Math.hypot(p.ox,p.oy)/25);if(Math.abs(p.ox)+Math.abs(p.oy)+Math.abs(p.vx2)+Math.abs(p.vy2)<.05){p.ox=p.oy=p.vx2=p.vy2=0}}
+      p.x=p.tx+(p.ox||0)+Math.sin(T*.9+p.ph)*j;p.y=p.ty+(p.oy||0)+Math.cos(T*.7+p.ph*1.3)*j}
+    else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985;p.vy+=(14-p.vy)*dt*.8;p.a-=p.fade*dt}
+    if(p.a<=0)continue;alive++;
+    if(p.sq){const k=p.mode==='move'?Math.min(1,Math.max(0,(T-p.t0)/p.dur)):1,q=p.mode==='free'?p.sq*.8:p.sq*(.35+.65*k*k);
+      ctx.globalAlpha=Math.min(1,p.a*(p.mode==='rest'?.9+.1*Math.sin(T*1.6+p.x*.03):1));ctx.fillStyle=p.col;ctx.fillRect(p.x-q/2,p.y-q/2,q,q);continue}
+    const sc=p.mode==='free'?1:1+(p.ds-1)*Math.min(1,p.mode==='rest'?1:.5),al=p.mode==='free'?1:p.sh;
+    if(p.g){tw=p.mode==='rest'?.25+.75*Math.pow(Math.max(0,Math.sin(T*2.6+p.ph*5)),3):1;const r=p.r*4.2*sc;
+      ctx.globalAlpha=Math.min(1,p.a*tw*al);ctx.drawImage(GLINT,p.x-r,p.y-r,r*2,r*2)}
+    else{const r=p.r*2.4*sc;ctx.globalAlpha=Math.min(1,p.a*tw*al);ctx.drawImage(SPR[p.c|0],p.x-r,p.y-r,r*2,r*2)}
+  }
+  ctx.globalCompositeOperation='source-over';
+  if(!alive&&parts.length)parts=[];
+  /* small crisp star on top */
+  STAR.a+=((phase==='text'&&T>STAR.t?1:0)-STAR.a)*Math.min(1,dt*2.5);
+  if(STAR.a>.01){const sp={X:0,Y:0,Z:0};proj(sp);STAR.x=sp.tx;STAR.y=sp.ty;const R=STAR.R*sp.ds*(1+.04*Math.sin(T*2)),x=STAR.x,y=STAR.y;
+    ctx.globalAlpha=STAR.a*.45;const gr=R*2.6;ctx.drawImage(GLINT,x-gr,y-gr,gr*2,gr*2);
+    ctx.globalAlpha=STAR.a;ctx.save();ctx.shadowColor='rgba(255,255,255,.9)';ctx.shadowBlur=R*1.6;ctx.fillStyle='#fff';
+    /* 8-point sparkle: long cross rays, short diagonals, concave between */const P=(an,k)=>[x+Math.cos(an)*k,y+Math.sin(an)*k],L=i=>i%2?R*.56:R,A=i=>-Math.PI/2+i*Math.PI/4;ctx.beginPath();ctx.moveTo(...P(A(0),L(0)));for(let i=0;i<8;i++){const m=A(i)+Math.PI/8,c1=P(A(i),R*.3),v=P(m,R*.25),c2=P(A(i+1),R*.3);ctx.quadraticCurveTo(c1[0],c1[1],v[0],v[1]);ctx.quadraticCurveTo(c2[0],c2[1],...P(A(i+1),L(i+1)))}ctx.closePath();ctx.fill();ctx.restore()}
+  ctx.globalAlpha=1;requestAnimationFrame(frame);
+}
+
+async function play(){
+  const id=++run;phase='text';stage.classList.remove('done');ui.classList.add('on');
+  await fonts;if(id!==run)return;
+  const pts=layout();
+  parts=pts.map(()=>{const p=newDot(.1);p.tx=p.x;p.ty=p.y;return p});STAR.a=0;STAR.t=T+2.4*SP;
+  setTimeout(()=>{if(id===run&&phase==='text')hint.classList.add('on')},3200*SP);
+  assign(pts,{delay:.15,spread:.7,dur:1.8});
+  phase='text';
+}
+
+async function openCard(){
+  if(phase!=='text')return;const id=run;phase='env';
+  ui.classList.remove('on');hint.classList.remove('on');scatter();
+  /* the card comes out back-first, then turns itself over so the flip is discovered */
+  const c3=letter.querySelector('.card3d');c3.style.transition='none';letter.classList.add('flipped');c3.offsetWidth;c3.style.transition='';
+  await wait(350);if(id!==run)return;env.classList.add('show');
+  await wait(1000);if(id!==run)return;env.classList.add('open');
+  await wait(850);if(id!==run)return;env.classList.add('out');
+  await wait(1150);if(id!==run)return;toCard();phase='card';
+  await wait(1600);if(id!==run)return;letter.classList.remove('flipped');
+  await wait(900);if(id!==run)return;stage.classList.add('done');again.focus({preventScroll:true});
+}
+function cardRect(){const w=Math.min(W*.86,370,H*.76/1.42),h=w*1.42;return{l:(W-w)/2,t:Math.max(20,H*.45-h/2),w,h}}
+function toCard(){
+  const sr=stage.getBoundingClientRect(),lr=letter.getBoundingClientRect();
+  stage.appendChild(letter);letter.classList.add('final');
+  const a={left:lr.left-sr.left+'px',top:lr.top-sr.top+'px',width:lr.width+'px',height:lr.height+'px'};
+  const f=cardRect(),b={left:f.l+'px',top:f.t+'px',width:f.w+'px',height:f.h+'px'};
+  Object.assign(letter.style,b);
+  letter.animate([a,b],{duration:1100*SP,easing:'cubic-bezier(.2,.8,.2,1)'});
+  env.classList.add('away');
+}
+function reset(){
+  letter.getAnimations().forEach(x=>x.cancel());letter.removeAttribute('style');letter.classList.remove('final','flipped');
+  env.insertBefore(letter,front);env.className='env';
+}
+
+btn.addEventListener('click',openCard);
+letter.addEventListener('click',()=>{if(phase==='card')letter.classList.toggle('flipped')});
+/* back of the card: a small stippled tree in ink, echoing the glitter tree */
+{const svg=document.getElementById('dtree');let h='';
+ for(let i=0;i<620;i++){const u=Math.pow(Math.random(),.8),y=16+u*92,half=3+u*38,t=Math.pow(Math.random(),.55),x=50+(Math.random()<.5?-1:1)*half*t;
+   const edge=t>.85||u>.93;h+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(.35+Math.random()*.5).toFixed(2)}" fill-opacity="${(edge?.85:.35+Math.random()*.45).toFixed(2)}"/>`}
+ for(let i=0;i<30;i++)h+=`<circle cx="${(50+(Math.random()-.5)*6).toFixed(2)}" cy="${(108+Math.random()*7).toFixed(2)}" r=".45" fill-opacity=".6"/>`;
+ h+='<path transform="translate(44 4) scale(.5)" d="M12 0C12.4 6 13.4 8.6 15.2 8.8L19 5 15.6 9.4C17 10.6 19.4 11.6 24 12 19.4 12.4 17 13.4 15.6 14.6L19 19 15.2 15.2C13.4 15.4 12.4 18 12 24 11.6 18 10.6 15.4 8.8 15.2L5 19 8.4 14.6C7 13.4 4.6 12.4 0 12 4.6 11.6 7 10.6 8.4 9.4L5 5 8.8 8.8C10.6 8.6 11.6 6 12 0Z"/>';
+ svg.innerHTML='<g fill="#111">'+h+'</g>'}
+again.addEventListener('click',()=>{reset();play()});
+
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
+  resize();
+  if(phase==='text'&&parts.length)assign(layout(),{quick:true});
+  else if(phase==='card'){const f=cardRect();Object.assign(letter.style,{left:f.l+'px',top:f.t+'px',width:f.w+'px',height:f.h+'px'})}
+},150)});
+
+const fonts=Promise.race([Promise.all(['400 20px Montserrat','500 20px Montserrat','400 40px "Pinyon Script"','400 16px Jost','300 16px "Noto Sans KR"'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+resize();requestAnimationFrame(frame);play();
+}
+</script>
+</body>
+</html>
