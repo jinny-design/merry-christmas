@@ -327,7 +327,7 @@ function sparkle(x,y){const Rr=Math.min(W,H)*.2;
     if(d<Rr){const f=1-d/Rr,k=(260+Math.random()*260)*f/(d||1);p.vx2+=dx*k+gauss()*30*f;p.vy2+=dy*k+gauss()*30*f}}}
 stage.addEventListener('pointerdown',e=>{
   if(phase!=='text'||e.target.closest('button,.env,.letter'))return;
-  DRG.on=true;DRG.lx=e.clientX;DRG.ly=e.clientY;DRG.lt=performance.now();DRG.moved=0;DRG.v=0;
+  DRG.on=true;if(!DRG.c){DRG.c=1;gc("tree-touch","Touch tree")}DRG.lx=e.clientX;DRG.ly=e.clientY;DRG.lt=performance.now();DRG.moved=0;DRG.v=0;
   stage.classList.add('grabbing');hint.classList.remove('on');try{stage.setPointerCapture(e.pointerId)}catch(_){}});
 stage.addEventListener('pointermove',e=>{if(!DRG.on)return;
   const dx=e.clientX-DRG.lx,dy=e.clientY-DRG.ly,now=performance.now(),dts=Math.max(.012,(now-DRG.lt)/1000);
@@ -429,8 +429,8 @@ function reset(){
   env.insertBefore(letter,front);env.className='env';
 }
 
-btn.addEventListener('click',openCard);
-letter.addEventListener('click',()=>{if(phase==='card')letter.classList.toggle('flipped')});
+btn.addEventListener('click',openCard);const gc=(p,t)=>{try{window.goatcounter&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};{let oc=0;btn.addEventListener("click",()=>{if(!oc){oc=1;gc("open-card","Open card")}})}
+letter.addEventListener("click",()=>{if(phase==="card")gc("flip-card","Flip card")});letter.addEventListener('click',()=>{if(phase==='card')letter.classList.toggle('flipped')});
 /* back of the card: a small stippled tree in ink, echoing the glitter tree */
 {const svg=document.getElementById('dtree');let h='';
  for(let i=0;i<620;i++){const u=Math.pow(Math.random(),.8),y=16+u*92,half=3+u*38,t=Math.pow(Math.random(),.55),x=50+(Math.random()<.5?-1:1)*half*t;
